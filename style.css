@@ -1,0 +1,260 @@
+/* style.css — Lab Equipment Inventory */
+/* All styles live here. No inline styles in index.html. */
+
+/* ─── Reset & base ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+/* ─── Layout ───────────────────────────────────────────────────────────────── */
+
+header {
+  background: #f7f8fa;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 1.5rem;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+main {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ─── Section headings ─────────────────────────────────────────────────────── */
+
+section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ─── Feature 1: Add Equipment form ───────────────────────────────────────── */
+
+#add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Each label + input/select + error message grouped together */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #57606a;
+}
+
+.field input[type="text"],
+.field select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1f2328;
+  background: #ffffff;
+  transition: border-color 0.15s;
+}
+
+.field input[type="text"]:focus,
+.field select:focus {
+  outline: none;
+  border-color: #3b82d4;
+}
+
+/* Inline validation error message */
+.error {
+  font-size: 0.82rem;
+  color: #c0392b;
+  min-height: 1em; /* reserve space so layout doesn't jump */
+}
+
+/* Input/select highlighted when it has an error */
+.field.has-error input[type="text"],
+.field.has-error select {
+  border-color: #c0392b;
+}
+
+/* Submit button */
+#add-form button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.5rem 1.2rem;
+  background: #3b82d4;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+#add-form button[type="submit"]:hover {
+  background: #2563a8;
+}
+
+/* ─── Feature 2: Inventory table ──────────────────────────────────────────── */
+
+#inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+#inventory-table th,
+#inventory-table td {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+}
+
+#inventory-table thead th {
+  background: #f7f8fa;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #57606a;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Subtle row hover */
+#inventory-table tbody tr:hover {
+  background: #f0f4ff;
+}
+
+/* View button inside the table */
+.btn-view {
+  padding: 0.3rem 0.75rem;
+  background: #ffffff;
+  color: #3b82d4;
+  border: 1px solid #3b82d4;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-view:hover {
+  background: #3b82d4;
+  color: #ffffff;
+}
+
+/* Delete button inside the table — danger red, sits next to View */
+.delete-btn {
+  margin-left: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background: #ffffff;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+/* ─── Feature 2: Item detail panel ────────────────────────────────────────── */
+
+#item-detail {
+  background: #f7f8fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+}
+
+/* Definition list layout */
+#detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1rem;
+}
+
+#detail-list dt {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #57606a;
+}
+
+#detail-list dd {
+  font-size: 0.95rem;
+  color: #1f2328;
+  word-break: break-word;
+}
+
+/* Close button */
+#close-detail {
+  padding: 0.4rem 1rem;
+  background: #ffffff;
+  color: #57606a;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#close-detail:hover {
+  border-color: #57606a;
+}
+
+/* ─── Feature 3: Inline condition / availability selects ──────────────────── */
+
+/* Compact selects inside table cells — narrower than the add-form selects */
+.cond-select,
+.avail-select {
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: #1f2328;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.cond-select:focus,
+.avail-select:focus {
+  outline: none;
+  border-color: #3b82d4;
+}
+
+/* ─── Utility ──────────────────────────────────────────────────────────────── */
+
+/* Hide elements without removing them from the DOM */
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Equipment Inventory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Lab Equipment Inventory</h1>
+  </header>
+
+  <main>
+
+    <!-- ── Feature 1: Add Equipment ─────────────────────────────────────── -->
+    <section id="add-equipment">
+      <h2>Add Equipment</h2>
+
+      <form id="add-form" novalidate>
+
+        <div class="field">
+          <label for="eq-name">Name</label>
+          <input type="text" id="eq-name" name="eq-name"
+                 placeholder="e.g. Oscilloscope" maxlength="100" autocomplete="off" />
+          <span class="error" role="alert" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="eq-category">Category</label>
+          <select id="eq-category" name="eq-category">
+            <option value="">— select —</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Optics">Optics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Safety">Safety</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="error" role="alert" id="err-category"></span>
+        </div>
+
+        <div class="field">
+          <label for="eq-condition">Condition</label>
+          <select id="eq-condition" name="eq-condition">
+            <option value="">— select —</option>
+            <option value="Excellent">Excellent</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+          </select>
+          <span class="error" role="alert" id="err-condition"></span>
+        </div>
+
+        <div class="field">
+          <label for="eq-availability">Availability</label>
+          <select id="eq-availability" name="eq-availability">
+            <option value="">— select —</option>
+            <option value="Available">Available</option>
+            <option value="In Use">In Use</option>
+            <option value="Under Repair">Under Repair</option>
+          </select>
+          <span class="error" role="alert" id="err-availability"></span>
+        </div>
+
+        <button type="submit">Add Equipment</button>
+
+      </form>
+    </section>
+
+    <!-- ── Feature 2: Inventory List ────────────────────────────────────── -->
+    <section id="inventory-list">
+      <h2>Equipment Inventory</h2>
+
+      <table id="inventory-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Condition</th>
+            <th scope="col">Availability</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventory-body">
+          <!-- Rows injected by renderInventory() in app.js -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── Feature 2: Item Detail Panel (initially hidden) ───────────────── -->
+    <section id="item-detail" class="hidden" aria-label="Item detail panel">
+      <h2>Item Details</h2>
+
+      <dl id="detail-list">
+        <dt>ID</dt>           <dd id="detail-id"></dd>
+        <dt>Name</dt>         <dd id="detail-name"></dd>
+        <dt>Category</dt>     <dd id="detail-category"></dd>
+        <dt>Condition</dt>    <dd id="detail-condition"></dd>
+        <dt>Availability</dt> <dd id="detail-availability"></dd>
+      </dl>
+
+      <button id="close-detail" type="button">Close</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
